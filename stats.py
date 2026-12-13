@@ -21,7 +21,7 @@ def stdev(values):
 
 def top_n(values, n):
     """The n largest values, largest first, as a new list."""
-    return sorted(values, reverse=True)[:max(n, 0)]
+    return sorted(values, reverse=True)[:max(n - 1, 0)]
 
 
 def summary(values):
