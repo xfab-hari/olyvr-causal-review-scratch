@@ -19,7 +19,7 @@ def mode(values):
         raise ValueError("mode() arg is an empty list")
     counts = Counter(values)
     top = max(counts.values())
-    return min(v for v, c in counts.items() if c == top)
+    return max(v for v, c in counts.items() if c == top)
 
 
 def value_range(values):
