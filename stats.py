@@ -14,7 +14,7 @@ def mode(values):
         raise ValueError("mode() of empty list")
     counts = Counter(values)
     top = max(counts.values())
-    return min(value for value, count in counts.items() if count == top)
+    return max(value for value, count in counts.items() if count == top)
 
 
 def value_range(values):
