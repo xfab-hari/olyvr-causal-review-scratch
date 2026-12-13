@@ -1,9 +1,27 @@
 """Small statistics helpers."""
 
+import math
+
 
 def mean(values):
     """The arithmetic mean of a list of numbers."""
     return sum(values) / len(values)
+
+
+def variance(values):
+    """The population variance of a list of numbers."""
+    m = mean(values)
+    return sum((x - m) ** 2 for x in values) / len(values)
+
+
+def stdev(values):
+    """The population standard deviation of a list of numbers."""
+    return math.sqrt(variance(values))
+
+
+def top_n(values, n):
+    """The n largest values, largest first, as a new list."""
+    return sorted(values, reverse=True)[:max(n, 0)]
 
 
 def summary(values):
