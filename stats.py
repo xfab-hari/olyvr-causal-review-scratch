@@ -1,9 +1,21 @@
 """Small statistics helpers."""
 
+import statistics
+
 
 def mean(values):
     """The arithmetic mean of a list of numbers."""
     return sum(values) / len(values)
+
+
+def mode(values):
+    """The most common value in a list; the first one wins a tie."""
+    return statistics.mode(values)
+
+
+def value_range(values):
+    """The difference between the largest and smallest value."""
+    return max(values) - min(values)
 
 
 def summary(values):
