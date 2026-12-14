@@ -7,6 +7,16 @@ def test_mean():
     assert mean([1, 2, 3]) == 2
 
 
+def test_mean_empty_raises():
+    with pytest.raises(ValueError):
+        mean([])
+
+
+def test_summary_empty_raises():
+    with pytest.raises(ValueError):
+        summary([])
+
+
 def test_summary():
     assert summary([1, 2, 3]) == "n=3 mean=2.00"
 
@@ -20,12 +30,21 @@ def test_median_even():
 
 
 def test_median_single():
-    assert median([5]) == 5
+    result = median([5])
+    assert result == 5.0
+    assert isinstance(result, float)
 
 
 def test_median_empty_raises():
     with pytest.raises(ValueError):
         median([])
+
+
+def test_median_nan_raises():
+    with pytest.raises(ValueError):
+        median([1, 2, float("nan")])
+    with pytest.raises(ValueError):
+        median([float("nan"), 1, 2])
 
 
 def test_median_does_not_mutate():
