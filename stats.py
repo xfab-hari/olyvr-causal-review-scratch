@@ -1,9 +1,16 @@
 """Small statistics helpers."""
 
+import statistics
+
 
 def mean(values):
     """The arithmetic mean of a list of numbers."""
     return sum(values) / len(values)
+
+
+def median(values):
+    """The median of a list of numbers."""
+    return statistics.median(values)
 
 
 def summary(values):

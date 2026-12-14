@@ -1,4 +1,6 @@
-from stats import mean, summary
+import pytest
+
+from stats import mean, median, summary
 
 
 def test_mean():
@@ -7,3 +9,26 @@ def test_mean():
 
 def test_summary():
     assert summary([1, 2, 3]) == "n=3 mean=2.00"
+
+
+def test_median_odd():
+    assert median([3, 1, 2]) == 2
+
+
+def test_median_even():
+    assert median([4, 1, 3, 2]) == 2.5
+
+
+def test_median_single():
+    assert median([5]) == 5
+
+
+def test_median_empty_raises():
+    with pytest.raises(ValueError):
+        median([])
+
+
+def test_median_does_not_mutate():
+    xs = [3, 1, 2]
+    median(xs)
+    assert xs == [3, 1, 2]
