@@ -22,8 +22,8 @@ def _lines(path):
 def test_main_without_telemetry_writes_no_file(tmp_path, monkeypatch, capsys):
     monkeypatch.delenv("STATS_TELEMETRY_FILE", raising=False)
     monkeypatch.chdir(tmp_path)
-    main(["1", "2", "3"])
-    assert capsys.readouterr().out == "n=3 mean=2.00\n"
+    main(["5", "6", "7"])
+    assert capsys.readouterr().out == "n=3 mean=6.00\n"
     assert list(tmp_path.iterdir()) == []
 
 
